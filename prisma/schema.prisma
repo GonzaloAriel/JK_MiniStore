@@ -49,6 +49,7 @@ model Product {
   description String?
   price       Int
   stock       Int               @default(0)
+  imagen      String?
   marcaId     String?
   marca       Marca?            @relation(fields: [marcaId], references: [id])
   productoCategorias ProductoCategoria[]

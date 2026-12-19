@@ -1,5 +1,9 @@
-import type { AtributoSostenibilidad } from './esquemas'
+import 'server-only'
+import { prisma } from '@/lib/prisma'
 
-export function tieneCertificacion(atributo: AtributoSostenibilidad): boolean {
-  return Boolean(atributo.certificacion)
+export async function listarCertificaciones() {
+  return prisma.certificacion.findMany({
+    orderBy: { nombre: 'asc' },
+    select: { id: true, nombre: true, descripcion: true },
+  })
 }
