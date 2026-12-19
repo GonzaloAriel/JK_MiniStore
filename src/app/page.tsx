@@ -20,12 +20,12 @@ async function Destacados() {
       <h2 className="text-xl font-bold mb-6">Destacados</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
         {productos.map((p) => (
-          <Link
-            key={p.id}
-            href={`/producto/${p.slug}`}
-            className="flex flex-col gap-3"
-          >
-            <IconoProducto slug={p.slug} size={40} className="text-zinc-300" />
+<Link
+  key={p.id}
+  href={`/producto/${p.slug}`}
+  className="flex flex-col gap-3 border border-white rounded-lg p-4 hover:bg-white/5"
+>
+  <IconoProducto slug={p.slug} size={40} className="text-white" />
             <h3 className="text-base font-semibold">{p.name}</h3>
             <p className="text-zinc-500 text-sm">${(p.price / 100).toFixed(2)}</p>
           </Link>

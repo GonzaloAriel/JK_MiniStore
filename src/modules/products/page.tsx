@@ -174,16 +174,16 @@ export default function PageProductos() {
               <Link
                 key={p.id}
                 href={`/producto/${p.slug}`}
-                className="flex flex-col gap-3 bg-white rounded-lg border border-zinc-200 p-4 hover:shadow-md"
+                className="flex flex-col gap-3 bg-zinc-900 rounded-lg border border-zinc-700 p-4 hover:shadow-md hover:border-zinc-500"
               >
-                <IconoProducto slug={p.slug} size={48} className="text-zinc-600" />
-                <h3 className="text-base font-semibold line-clamp-1">{p.name}</h3>
+                <IconoProducto slug={p.slug} size={48} className="text-zinc-400" />
+                <h3 className="text-base font-semibold line-clamp-1 text-white">{p.name}</h3>
                 {p.marca && (
                   <p className="text-xs text-zinc-400">{p.marca.name}</p>
                 )}
-                <p className="text-lg font-bold mt-auto">
-                  ${(p.price / 100).toFixed(2)}
-                </p>
+<p className="text-xl font-bold mt-auto text-white">
+  ${(p.price / 100).toFixed(2)}
+</p>
               </Link>
             ))}
           </div>
