@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  password    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  carritos    Carrito[]
+  pedidos     Pedido[]
+
+  @@map("usuarios")
+}
+
+model Marca {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  productos Product[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("marcas")
+}
+
+model Categoria {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  productoCategorias ProductoCategoria[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("categorías")
+}
+
+model Product {
+  id          String            @id @default(cuid())
+  name        String
+  slug        String            @unique
+  description String?
+  price       Int
+  stock       Int               @default(0)
+  marcaId     String?
+  marca       Marca?            @relation(fields: [marcaId], references: [id])
+  productoCategorias ProductoCategoria[]
+  ajustes     Inventario[]
+  itemsCarrito CarritoItem[]
+  itemsPedido  ArticuloPedido[]
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model ProductoCategoria {
+  productoId  String
+  categoriaId String
+  producto    Product           @relation(fields: [productoId], references: [id])
+  categoria   Categoria         @relation(fields: [categoriaId], references: [id])
+
+  @@id([productoId, categoriaId])
+  @@map("producto_categoria")
+}
+
+model Inventario {
+  id        String   @id @default(cuid())
+  productoId String
+  producto   Product @relation(fields: [productoId], references: [id])
+  cantidad   Int
+  motivo     String?
+  createdAt  DateTime @default(now())
+
+  @@map("inventario")
+}
+
+model Certificacion {
+  id        String   @id @default(cuid())
+  nombre    String   @unique
+  descripcion String?
+  createdAt DateTime @default(now())
+
+  @@map("certificaciones")
+}
+
+enum MetodoPago {
+  tarjeta
+  transferencia
+  efectivo
+}
+
+model Carrito {
+  id        String   @id @default(cuid())
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+  items     CarritoItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("carritos")
+}
+
+model CarritoItem {
+  id        String   @id @default(cuid())
+  carritoId String
+  carrito   Carrito  @relation(fields: [carritoId], references: [id])
+  productoId String
+  producto   Product           @relation(fields: [productoId], references: [id])
+  cantidad   Int
+  createdAt  DateTime @default(now())
+
+  @@map("carrito_items")
+}
+
+model Pedido {
+  id        String   @id @default(cuid())
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+  estado    String   @default("pendiente")
+  total     Int?
+  items     ArticuloPedido[]
+  pagos     Pago[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pedidos")
+}
+
+model ArticuloPedido {
+  id          String   @id @default(cuid())
+  pedidoId    String
+  pedido      Pedido   @relation(fields: [pedidoId], references: [id])
+  productoId  String
+  producto    Product           @relation(fields: [productoId], references: [id])
+  cantidad    Int
+  precioUnitario Int
+  createdAt   DateTime @default(now())
+
+  @@map("artículos_del_pedido")
+}
+
+model Pago {
+  id        String   @id @default(cuid())
+  pedidoId  String   @unique
+  pedido    Pedido   @relation(fields: [pedidoId], references: [id])
+  monto     Int
+  metodo    MetodoPago
+  createdAt DateTime @default(now())
+
+  @@map("pagos")
+}
