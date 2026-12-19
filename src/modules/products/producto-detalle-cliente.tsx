@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Loading, Error } from '@/components/ui'
+import { IconoProducto } from '@/modules/products/icono-producto'
 
 export type ProductoDetalle = {
   id: string
@@ -50,9 +51,7 @@ export default function ProductoDetalleCliente({
 
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="lg:w-1/2">
-          <div className="aspect-square bg-zinc-100 rounded-xl overflow-hidden flex items-center justify-center text-zinc-400 text-sm font-medium">
-            {datos.name.slice(0, 24)}…
-          </div>
+          <IconoProducto slug={datos.slug} size={72} className="text-zinc-600" />
         </div>
 
         <div className="lg:w-1/2 flex flex-col gap-4">

@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { listarProductos } from '@/modules/products/servicios'
 import type { ProductoDetalle } from '@/modules/products/esquemas'
 import { Loading } from '@/components/ui/loading'
+import { IconoProducto } from '@/modules/products/icono-producto'
 
 async function Destacados() {
   const resultado = await listarProductos({
@@ -24,9 +25,7 @@ async function Destacados() {
             href={`/producto/${p.slug}`}
             className="flex flex-col gap-3"
           >
-            <div className="aspect-square bg-zinc-200 rounded-lg overflow-hidden flex items-center justify-center text-zinc-400 text-sm">
-              {p.name.slice(0, 18)}…
-            </div>
+            <IconoProducto slug={p.slug} size={40} className="text-zinc-300" />
             <h3 className="text-base font-semibold">{p.name}</h3>
             <p className="text-zinc-500 text-sm">${(p.price / 100).toFixed(2)}</p>
           </Link>

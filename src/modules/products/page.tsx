@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Loading, Error, Empty } from '@/components/ui'
+import { IconoProducto } from '@/modules/products/icono-producto'
 
 type Producto = {
   id: string
@@ -175,9 +176,7 @@ export default function PageProductos() {
                 href={`/producto/${p.slug}`}
                 className="flex flex-col gap-3 bg-white rounded-lg border border-zinc-200 p-4 hover:shadow-md"
               >
-                <div className="aspect-square bg-zinc-100 rounded overflow-hidden flex items-center justify-center text-zinc-400 text-sm font-medium">
-                  {p.name.slice(0, 20)}…
-                </div>
+                <IconoProducto slug={p.slug} size={48} className="text-zinc-600" />
                 <h3 className="text-base font-semibold line-clamp-1">{p.name}</h3>
                 {p.marca && (
                   <p className="text-xs text-zinc-400">{p.marca.name}</p>
