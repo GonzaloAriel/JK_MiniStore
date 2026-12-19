@@ -6,7 +6,7 @@ export default function Header() {
     <header className="border-b border-zinc-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold tracking-tight">mini<span className="text-zinc-500">store</span></span>
+          <span className="text-xl text-emerald-500 font-bold tracking-tight">mini<span className="text-zinc-500">store</span></span>
         </Link>
 
         <nav className="hidden md:flex gap-6 text-sm font-medium">
