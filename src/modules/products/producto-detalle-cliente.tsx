@@ -49,38 +49,40 @@ export default function ProductoDetalleCliente({
         ← Volver al catálogo
       </Link>
 
-      <div className="flex flex-col lg:flex-row gap-8">
+      <div className="bg-zinc-900 border border-white rounded-xl p-6 md:p-8">
+        <div className="flex flex-col lg:flex-row gap-8">
         <div className="lg:w-1/2">
-          <IconoProducto slug={datos.slug} size={72} className="text-zinc-600" />
+          <IconoProducto slug={datos.slug} size={72} className="text-white" />
         </div>
 
         <div className="lg:w-1/2 flex flex-col gap-4">
-          <h1 className="text-3xl font-bold">{datos.name}</h1>
+          <h1 className="text-3xl font-bold text-white">{datos.name}</h1>
           {datos.marca && (
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-400">
               Marca: {datos.marca.name}
             </p>
           )}
           {datos.categorias.length > 0 && (
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-400">
               Categorías: {datos.categorias.map((c) => c.name).join(', ')}
             </p>
           )}
           {datos.description && (
-            <p className="text-zinc-700 leading-relaxed">
+            <p className="text-zinc-200 leading-relaxed">
               {datos.description}
             </p>
           )}
           <div className="mt-6 flex items-baseline gap-2">
-            <span className="text-3xl font-bold">
+            <span className="text-3xl font-bold text-white">
               ${(datos.price / 100).toFixed(2)}
             </span>
-            <span className="text-zinc-500">
+            <span className="text-zinc-400">
               {datos.stock > 0 ? `En stock (${datos.stock})` : 'Agotado'}
             </span>
           </div>
         </div>
       </div>
+    </div>
     </main>
   )
 }
