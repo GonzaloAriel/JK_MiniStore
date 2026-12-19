@@ -77,14 +77,43 @@ async function main() {
 
   console.log('🗑️  Datos previos eliminados')
 
-  // 2. Usuarios demo (contraseña hasheada con scrypt)
-  const usuarioDemo = await prisma.usuario.create({
-    data: {
-      name: 'Usuario Demo',
-      email: 'demo@ministore.test',
-      password: hashPassword('ministore-demo-1'),
+  // 2. Usuarios de prueba (contraseña hasheada con scrypt)
+  const USUARIOS = [
+    {
+      name: 'Administrador',
+      email: 'admin@ministore.test',
+      password: 'Admin123!',
     },
-  })
+    {
+      name: 'Vendedor',
+      email: 'vendedor@ministore.test',
+      password: 'Vendedor1$',
+    },
+    {
+      name: 'Cliente',
+      email: 'cliente@ministore.test',
+      password: 'Cliente2024!',
+    },
+    {
+      name: 'Invitado',
+      email: 'invitado@ministore.test',
+      password: 'Invitado_99',
+    },
+  ]
+
+  const usuarios = await Promise.all(
+    USUARIOS.map((u) =>
+      prisma.usuario.create({
+        data: {
+          name: u.name,
+          email: u.email,
+          password: hashPassword(u.password),
+        },
+      }),
+    ),
+  )
+
+  const usuarioDemo = usuarios[0]
 
   // 3. Marcas y categorías (capturamos ids generados)
   const marcas = await Promise.all(
